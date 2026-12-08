@@ -1,4 +1,8 @@
 using E_Commerce_Application_Revision.Data;
+using E_Commerce_Application_Revision.Interfaces.Repositories;
+using E_Commerce_Application_Revision.Interfaces.Services;
+using E_Commerce_Application_Revision.Repositories;
+using E_Commerce_Application_Revision.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +16,11 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, ProductService>();
 
 var app = builder.Build();
 
