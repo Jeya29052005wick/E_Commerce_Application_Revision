@@ -41,3 +41,17 @@ secrets.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+
+# Angular generated files
+Frontend/ecommerce-frontend/node_modules/
+Frontend/ecommerce-frontend/.angular/
+Frontend/ecommerce-frontend/dist/
+Frontend/ecommerce-frontend/coverage/
+
+# .NET generated files
+**/bin/
+**/obj/
+
+# User secrets and local settings
+**/appsettings.Development.json

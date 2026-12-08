@@ -1,0 +1,160 @@
+<section class="products-page management-page">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">Catalog administration</p>
+      <h1>Products</h1>
+      <p>Manage products, inventory, and category assignments.</p>
+    </div>
+    <button class="button button-primary" type="button" (click)="startCreate()">
+      Add product
+    </button>
+  </header>
+
+  @if (successMessage$ | async; as successMessage) {
+    <p class="feedback success" role="status">{{ successMessage }}</p>
+  }
+  @if (errorMessage$ | async; as errorMessage) {
+    <p class="feedback error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (isFormVisible$ | async) {
+    <section class="form-card" aria-labelledby="product-form-heading">
+      <h2 id="product-form-heading">
+        {{ editingProductId === null ? 'Add product' : 'Edit product' }}
+      </h2>
+      <form [formGroup]="productForm" (ngSubmit)="saveProduct()" novalidate>
+        <div class="form-grid">
+          <label>
+            Product name
+            <input type="text" formControlName="name" autocomplete="off">
+            @if (productForm.controls.name.touched && productForm.controls.name.invalid) {
+              <span class="field-error">Product name is required.</span>
+            }
+          </label>
+
+          <label>
+            Description <span class="optional">(optional)</span>
+            <textarea rows="3" formControlName="description"></textarea>
+          </label>
+
+          <label>
+            Price
+            <input type="number" min="0.01" step="0.01" formControlName="price">
+            @if (productForm.controls.price.touched && productForm.controls.price.invalid) {
+              <span class="field-error">Price must be greater than zero.</span>
+            }
+          </label>
+
+          <label>
+            Stock quantity
+            <input type="number" min="0" step="1" formControlName="stockQuantity">
+            @if (productForm.controls.stockQuantity.touched && productForm.controls.stockQuantity.invalid) {
+              <span class="field-error">Stock quantity must be a nonnegative whole number.</span>
+            }
+          </label>
+
+          <label>
+            Category
+            <select formControlName="categoryId">
+              <option [ngValue]="0">Select a category</option>
+              @for (category of categories; track category.categoryId) {
+                <option [ngValue]="category.categoryId">{{ category.name }}</option>
+              }
+            </select>
+            @if (productForm.controls.categoryId.touched && productForm.controls.categoryId.invalid) {
+              <span class="field-error">Select a category.</span>
+            }
+            @if (isLoadingCategories$ | async) {
+              <span class="field-hint">Loading categories…</span>
+            }
+            @if (categoryErrorMessage) {
+              <span class="field-error" role="alert">{{ categoryErrorMessage }}</span>
+            }
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit" [disabled]="isSaving || ((isLoadingCategories$ | async) ?? false)">
+            {{ isSaving ? 'Saving…' : editingProductId === null ? 'Create product' : 'Save changes' }}
+          </button>
+          <button class="button button-secondary" type="button" (click)="cancelForm()" [disabled]="isSaving">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <section class="table-card" aria-labelledby="product-list-heading">
+    <div class="section-heading">
+      <div>
+        <h2 id="product-list-heading">Product list</h2>
+        <label class="filter-control">
+          Filter by category
+          <select [formControl]="categoryFilter">
+            <option [ngValue]="null">All categories</option>
+            @for (category of categories; track category.categoryId) {
+              <option [ngValue]="category.categoryId">{{ category.name }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <button class="button button-secondary" type="button" (click)="loadProducts()" [disabled]="(isLoading$ | async) ?? false">
+        Refresh
+      </button>
+    </div>
+
+    @if (isLoading$ | async) {
+      <p class="loading" role="status">Loading products…</p>
+    } @else if (products.length === 0) {
+      <p class="empty-state">No products found for this selection.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Description</th>
+              <th scope="col">Price</th>
+              <th scope="col">Stock</th>
+              <th scope="col">Category</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products; track product.productId) {
+              <tr>
+                <td>{{ product.productId }}</td>
+                <td class="primary-cell">{{ product.name }}</td>
+                <td>{{ product.description || '—' }}</td>
+                <td>{{ product.price | currency: 'INR' : 'symbol' : '1.2-2' }}</td>
+                <td>{{ product.stockQuantity }}</td>
+                <td>{{ product.categoryName }}</td>
+                <td>
+                  <span class="status" [class.status-active]="product.isActive">
+                    {{ product.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class="row-actions">
+                  <button class="button button-small button-secondary" type="button" (click)="startEdit(product)">
+                    Edit
+                  </button>
+                  <button
+                    class="button button-small button-danger"
+                    type="button"
+                    (click)="deleteProduct(product)"
+                    [disabled]="deletingProductId === product.productId"
+                  >
+                    {{ deletingProductId === product.productId ? 'Deleting…' : 'Delete' }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</section>

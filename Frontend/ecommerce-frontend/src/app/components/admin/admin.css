@@ -1,0 +1,84 @@
+:host {
+  display: block;
+}
+
+.admin-page {
+  padding: clamp(2rem, 6vw, 4rem) 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: #16735a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #16352c;
+}
+
+.intro {
+  margin: 0.65rem 0 1.5rem;
+  color: #5c6e67;
+}
+
+.admin-card,
+.admin-links a {
+  padding: 1.25rem;
+  border: 1px solid #e3e9e6;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.admin-card {
+  margin-bottom: 1.25rem;
+}
+
+.admin-card h2,
+.admin-links h2 {
+  margin-top: 0;
+  color: #16352c;
+}
+
+.admin-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.admin-links a {
+  color: #40564e;
+  text-decoration: none;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.admin-links a:hover,
+.admin-links a:focus-visible {
+  transform: translateY(-2px);
+  border-color: #16735a;
+}
+
+.admin-links p,
+.notice,
+.status {
+  color: #5c6e67;
+  line-height: 1.55;
+}
+
+.feedback {
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+
+.error {
+  background: #fff2f1;
+  color: #a62727;
+}
+
+.notice {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}

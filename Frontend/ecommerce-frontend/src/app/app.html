@@ -1,0 +1,22 @@
+<header class="site-header">
+  <a class="brand" routerLink="/">E-Commerce Application</a>
+  <nav aria-label="Main navigation">
+    <a routerLink="/">Home</a>
+    <a routerLink="/products">Products</a>
+    <a routerLink="/categories">Categories</a>
+    @if (authService.currentUser$ | async; as user) {
+      <a routerLink="/profile">Profile</a>
+      @if (user.role.toLowerCase() === 'admin') {
+        <a routerLink="/admin">Admin</a>
+      }
+      <button type="button" class="nav-button" (click)="logout()">Log out</button>
+    } @else {
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    }
+  </nav>
+</header>
+
+<main class="page-content">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,108 @@
+<section class="categories-page management-page">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">Catalog administration</p>
+      <h1>Categories</h1>
+      <p>Manage the categories used to organize products.</p>
+    </div>
+    <button class="button button-primary" type="button" (click)="startCreate()">
+      Add category
+    </button>
+  </header>
+
+  @if (successMessage$ | async; as successMessage) {
+    <p class="feedback success" role="status">{{ successMessage }}</p>
+  }
+  @if (errorMessage$ | async; as errorMessage) {
+    <p class="feedback error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (isFormVisible$ | async) {
+    <section class="form-card" aria-labelledby="category-form-heading">
+      <h2 id="category-form-heading">
+        {{ editingCategoryId === null ? 'Add category' : 'Edit category' }}
+      </h2>
+      <form [formGroup]="categoryForm" (ngSubmit)="saveCategory()" novalidate>
+        <div class="form-grid">
+          <label>
+            Category name
+            <input type="text" formControlName="name" autocomplete="off">
+            @if (categoryForm.controls.name.touched && categoryForm.controls.name.invalid) {
+              <span class="field-error">Category name is required.</span>
+            }
+          </label>
+          <label>
+            Description <span class="optional">(optional)</span>
+            <textarea rows="3" formControlName="description"></textarea>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit" [disabled]="isSaving">
+            {{ isSaving ? 'Saving…' : editingCategoryId === null ? 'Create category' : 'Save changes' }}
+          </button>
+          <button class="button button-secondary" type="button" (click)="cancelForm()" [disabled]="isSaving">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <section class="table-card" aria-labelledby="category-list-heading">
+    <div class="section-heading">
+      <h2 id="category-list-heading">Category list</h2>
+      <button class="button button-secondary" type="button" (click)="loadCategories()" [disabled]="(isLoading$ | async) ?? false">
+        Refresh
+      </button>
+    </div>
+
+    @if (isLoading$ | async) {
+      <p class="loading" role="status">Loading categories…</p>
+    } @else if (categories.length === 0) {
+      <p class="empty-state">No categories found. Add a category to get started.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Description</th>
+              <th scope="col">Status</th>
+              <th scope="col">Created</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (category of categories; track category.categoryId) {
+              <tr>
+                <td>{{ category.categoryId }}</td>
+                <td class="primary-cell">{{ category.name }}</td>
+                <td>{{ category.description || '—' }}</td>
+                <td>
+                  <span class="status" [class.status-active]="category.isActive">
+                    {{ category.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td>{{ category.createdAt | date: 'mediumDate' }}</td>
+                <td class="row-actions">
+                  <button class="button button-small button-secondary" type="button" (click)="startEdit(category)">
+                    Edit
+                  </button>
+                  <button
+                    class="button button-small button-danger"
+                    type="button"
+                    (click)="deleteCategory(category)"
+                    [disabled]="deletingCategoryId === category.categoryId"
+                  >
+                    {{ deletingCategoryId === category.categoryId ? 'Deleting…' : 'Delete' }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</section>

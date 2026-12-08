@@ -1,0 +1,36 @@
+<section class="admin-page">
+  <p class="eyebrow">Store management</p>
+  <h1>Admin dashboard</h1>
+  <p class="intro">Manage the store and review administration tools.</p>
+
+  @if (isLoading) {
+    <p class="status" role="status">Verifying administrator access...</p>
+  }
+  @if (errorMessage) {
+    <p class="feedback error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (currentUser$ | async; as user) {
+    <article class="admin-card">
+      <h2>Signed in as {{ user.fullName }}</h2>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Role:</strong> {{ user.role }}</p>
+    </article>
+  }
+
+  <div class="admin-links">
+    <a routerLink="/products">
+      <h2>Products</h2>
+      <p>Open the product catalog management page.</p>
+    </a>
+    <a routerLink="/categories">
+      <h2>Categories</h2>
+      <p>Open the category management page.</p>
+    </a>
+  </div>
+
+  <p class="notice">
+    This dashboard is protected in the frontend for navigation convenience. The API remains
+    responsible for enforcing administrator authorization.
+  </p>
+</section>

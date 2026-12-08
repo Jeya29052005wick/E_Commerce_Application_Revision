@@ -1,0 +1,148 @@
+:host {
+  display: block;
+}
+
+.auth-page {
+  display: grid;
+  min-height: 65vh;
+  place-items: center;
+  padding: 2rem 0;
+}
+
+.auth-card {
+  width: min(100%, 520px);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid #e3e9e6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(22 53 44 / 8%);
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: #16735a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #16352c;
+}
+
+.intro {
+  margin: 0.65rem 0 1.5rem;
+  color: #5c6e67;
+  line-height: 1.55;
+}
+
+form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+label {
+  margin-top: 0.4rem;
+  color: #263d35;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.optional {
+  color: #718079;
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cbd6d1;
+  border-radius: 8px;
+  color: #20372f;
+  font: inherit;
+}
+
+input:focus-visible {
+  border-color: #16735a;
+  outline: 3px solid rgb(22 115 90 / 15%);
+}
+
+.password-control {
+  position: relative;
+}
+
+.password-control input {
+  padding-right: 4.5rem;
+}
+
+.visibility-button {
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #16735a;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.submit-button {
+  min-height: 46px;
+  margin-top: 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: #16735a;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.field-error,
+.feedback {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.field-error,
+.error {
+  color: #a62727;
+}
+
+.success {
+  color: #17613e;
+}
+
+.feedback {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #f0f7f3;
+}
+
+.error {
+  background: #fff2f1;
+}
+
+.form-footer {
+  margin: 1.25rem 0 0;
+  color: #5c6e67;
+  text-align: center;
+}
+
+.form-footer a {
+  color: #16735a;
+  font-weight: 700;
+}

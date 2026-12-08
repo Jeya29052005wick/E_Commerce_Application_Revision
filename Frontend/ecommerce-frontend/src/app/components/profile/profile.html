@@ -1,0 +1,26 @@
+<section class="profile-page">
+  <div class="page-heading">
+    <p class="eyebrow">Your account</p>
+    <h1>Profile</h1>
+  </div>
+
+  @if (isLoading) {
+    <p class="status" role="status">Loading your profile...</p>
+  }
+  @if (errorMessage) {
+    <p class="feedback error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (currentUser$ | async; as user) {
+    <article class="profile-card">
+      <dl>
+        <div><dt>User ID</dt><dd>{{ user.userId }}</dd></div>
+        <div><dt>Full name</dt><dd>{{ user.fullName }}</dd></div>
+        <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+        <div><dt>Phone number</dt><dd>{{ user.phoneNumber || 'Not provided' }}</dd></div>
+        <div><dt>Role</dt><dd>{{ user.role }}</dd></div>
+      </dl>
+      <button type="button" class="primary-button" (click)="logout()">Log out</button>
+    </article>
+  }
+</section>
