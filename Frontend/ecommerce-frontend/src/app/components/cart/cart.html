@@ -1,0 +1,130 @@
+<section class="cart-page" aria-labelledby="cart-heading">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">Your selection</p>
+      <h1 id="cart-heading">Shopping cart</h1>
+      <p>Review your items before checkout.</p>
+    </div>
+    @if (cart?.items?.length) {
+      <button
+        class="button button-secondary"
+        type="button"
+        (click)="clearCart()"
+        [disabled]="isClearing || busyCartItemId !== null"
+      >
+        {{ isClearing ? 'Clearing…' : 'Clear cart' }}
+      </button>
+    }
+  </header>
+
+  @if (successMessage) {
+    <p class="feedback success" role="status">{{ successMessage }}</p>
+  }
+  @if (errorMessage) {
+    <p class="feedback error" role="alert">{{ errorMessage }}</p>
+    @if (!cart) {
+      <button class="button button-secondary retry-button" type="button" (click)="loadCart()">
+        Try again
+      </button>
+    }
+  }
+  @if (checkoutMessage) {
+    <p class="feedback notice" role="status">{{ checkoutMessage }}</p>
+  }
+
+  @if (isLoading) {
+    <section class="state-card" role="status">
+      <span class="loading-indicator" aria-hidden="true"></span>
+      <p>Loading your cart…</p>
+    </section>
+  } @else if (cart && cart.items.length === 0) {
+    <section class="state-card empty-cart">
+      <div class="empty-icon" aria-hidden="true">🛍</div>
+      <h2>Your cart is empty</h2>
+      <p>Find something you love and it will appear here.</p>
+      <a class="button button-primary" routerLink="/products">Continue shopping</a>
+    </section>
+  } @else if (cart) {
+    <div class="cart-layout">
+      <section class="items-card" aria-label="Cart items">
+        @for (item of cart.items; track item.cartItemId) {
+          <article class="cart-item">
+            @if (item.productImageUrl) {
+              <img class="product-image" [src]="item.productImageUrl" [alt]="item.productName">
+            } @else {
+              <div class="product-image image-placeholder" aria-hidden="true">No image</div>
+            }
+
+            <div class="product-details">
+              <h2>{{ item.productName }}</h2>
+              @if (item.productDescription) {
+                <p class="product-description">{{ item.productDescription }}</p>
+              }
+              <p class="unit-price">
+                {{ item.unitPrice | currency: 'INR' : 'symbol' : '1.2-2' }} each
+              </p>
+            </div>
+
+            <div class="quantity-control" [attr.aria-label]="'Quantity for ' + item.productName">
+              <button
+                class="quantity-button"
+                type="button"
+                [attr.aria-label]="'Decrease quantity of ' + item.productName"
+                (click)="decreaseQuantity(item)"
+                [disabled]="item.quantity <= 1 || busyCartItemId !== null || isClearing"
+              >−</button>
+              <span aria-live="polite">{{ item.quantity }}</span>
+              <button
+                class="quantity-button"
+                type="button"
+                [attr.aria-label]="'Increase quantity of ' + item.productName"
+                (click)="increaseQuantity(item)"
+                [disabled]="busyCartItemId !== null || isClearing"
+              >+</button>
+            </div>
+
+            <div class="item-total">
+              <span class="mobile-label">Subtotal</span>
+              <strong>{{ item.subtotal | currency: 'INR' : 'symbol' : '1.2-2' }}</strong>
+            </div>
+
+            <button
+              class="remove-button"
+              type="button"
+              (click)="removeItem(item)"
+              [disabled]="busyCartItemId !== null || isClearing"
+            >
+              {{ busyCartItemId === item.cartItemId ? 'Removing…' : 'Remove' }}
+            </button>
+          </article>
+        }
+      </section>
+
+      <aside class="summary-card" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Order summary</h2>
+        <div class="summary-row">
+          <span>Items ({{ cart.items.length }})</span>
+          <span>{{ cart.totalAmount | currency: 'INR' : 'symbol' : '1.2-2' }}</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <strong>{{ cart.totalAmount | currency: 'INR' : 'symbol' : '1.2-2' }}</strong>
+        </div>
+        <button
+          class="button button-primary checkout-button"
+          type="button"
+          (click)="proceedToCheckout()"
+          [disabled]="cart.items.length === 0 || busyCartItemId !== null || isClearing"
+        >
+          Proceed to checkout
+        </button>
+        <a class="continue-link" routerLink="/products">Continue shopping</a>
+      </aside>
+    </div>
+  } @else if (!errorMessage) {
+    <section class="state-card" role="status">
+      <p>Your cart could not be displayed.</p>
+      <button class="button button-secondary" type="button" (click)="loadCart()">Try again</button>
+    </section>
+  }
+</section>

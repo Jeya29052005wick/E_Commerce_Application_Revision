@@ -32,6 +32,25 @@ nav a:focus-visible {
   color: #16735a;
 }
 
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cart-count {
+  display: inline-grid;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  place-items: center;
+  padding: 0 0.25rem;
+  border-radius: 99px;
+  background: #202a25;
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
 .nav-button {
   padding: 0;
   border: 0;

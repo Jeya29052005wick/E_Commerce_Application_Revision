@@ -4,6 +4,17 @@
     <a routerLink="/">Home</a>
     <a routerLink="/products">Products</a>
     <a routerLink="/categories">Categories</a>
+    <a class="cart-link" routerLink="/cart" aria-label="Shopping cart">
+      <span aria-hidden="true">🛒</span>
+      Cart
+      @if (authService.currentUser$ | async) {
+        @if (cartService.cartCount$ | async; as cartCount) {
+          <span class="cart-count" [attr.aria-label]="cartCount + ' items in cart'">
+            {{ cartCount }}
+          </span>
+        }
+      }
+    </a>
     @if (authService.currentUser$ | async; as user) {
       <a routerLink="/profile">Profile</a>
       @if (user.role.toLowerCase() === 'admin') {

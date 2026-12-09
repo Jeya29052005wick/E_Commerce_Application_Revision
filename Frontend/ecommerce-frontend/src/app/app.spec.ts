@@ -27,7 +27,8 @@ describe('App', () => {
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.brand')?.textContent).toContain('E-Commerce Application');
-    expect(compiled.querySelectorAll('nav a')).toHaveLength(5);
+    expect(compiled.querySelectorAll('nav a')).toHaveLength(6);
+    expect(compiled.querySelector('nav a[href="/cart"]')).toBeTruthy();
     expect(compiled.querySelector('nav a[href="/login"]')).toBeTruthy();
     expect(compiled.querySelector('nav a[href="/register"]')).toBeTruthy();
   });

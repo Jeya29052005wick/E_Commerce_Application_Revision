@@ -120,6 +120,7 @@
               <th scope="col">Stock</th>
               <th scope="col">Category</th>
               <th scope="col">Status</th>
+              <th scope="col">Cart</th>
               <th scope="col">Actions</th>
             </tr>
           </thead>
@@ -136,6 +137,16 @@
                   <span class="status" [class.status-active]="product.isActive">
                     {{ product.isActive ? 'Active' : 'Inactive' }}
                   </span>
+                </td>
+                <td>
+                  <button
+                    class="button button-small button-primary"
+                    type="button"
+                    (click)="addToCart(product)"
+                    [disabled]="addingToCartProductId !== null || !product.isActive || product.stockQuantity < 1"
+                  >
+                    {{ addingToCartProductId === product.productId ? 'Adding…' : 'Add to cart' }}
+                  </button>
                 </td>
                 <td class="row-actions">
                   <button class="button button-small button-secondary" type="button" (click)="startEdit(product)">

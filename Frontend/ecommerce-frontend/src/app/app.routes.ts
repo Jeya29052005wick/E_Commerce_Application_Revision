@@ -7,6 +7,7 @@ import { Login } from './components/login/login';
 import { Register } from './components/register/register';
 import { Profile } from './components/profile/profile';
 import { Admin } from './components/admin/admin';
+import { CartPage } from './components/cart/cart';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
 
@@ -16,6 +17,7 @@ export const routes: Routes = [
   { path: 'categories', component: Categories },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
+  { path: 'cart', component: CartPage, canActivate: [authGuard] },
   { path: 'profile', component: Profile, canActivate: [authGuard] },
   {
     path: 'admin',

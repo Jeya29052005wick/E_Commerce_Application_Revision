@@ -56,6 +56,38 @@ export function getApiErrorMessage(
   return `Unable to ${action === 'delete' ? 'delete' : 'save'} the ${resource}. Please try again.`;
 }
 
+export function getCartApiErrorMessage(
+  error: unknown,
+  action: ApiAction = 'save',
+): string {
+  if (!(error instanceof HttpErrorResponse)) {
+    return 'Something went wrong while updating your cart. Please try again.';
+  }
+
+  if (error.status === 0) {
+    return 'The cart service is unavailable. Check your connection and try again.';
+  }
+  if (error.status === 401) {
+    return 'Your session has expired. Please sign in again.';
+  }
+  if (error.status === 403) {
+    return 'You do not have permission to make this cart change.';
+  }
+  if (error.status === 404) {
+    return action === 'delete'
+      ? 'This cart item could not be found. Refresh your cart and try again.'
+      : 'The requested cart or product could not be found.';
+  }
+  if (error.status === 400) {
+    return 'The cart change was rejected. Check the product availability and quantity.';
+  }
+  if (error.status >= 500) {
+    return 'The cart service encountered an error. Please try again later.';
+  }
+
+  return getApiErrorMessage(error, 'cart', action);
+}
+
 export function getAuthErrorMessage(error: unknown, action: AuthAction): string {
   if (error instanceof TimeoutError) {
     return `The ${action} request timed out. Check that the API is responding. If registering, verify whether the account was created before trying again.`;

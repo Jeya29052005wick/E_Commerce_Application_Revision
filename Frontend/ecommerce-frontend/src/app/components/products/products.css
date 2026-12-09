@@ -135,6 +135,11 @@ select:focus {
   color: #fff;
 }
 
+.button-primary:hover:not(:disabled) {
+  border-color: #16735a;
+  background: #16735a;
+}
+
 .button-secondary {
   border-color: #cbd3ce;
   background: #fff;

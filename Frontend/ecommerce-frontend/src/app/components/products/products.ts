@@ -2,12 +2,15 @@ import { AsyncPipe, CurrencyPipe } from '@angular/common';
 import { Component, DestroyRef, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 import { BehaviorSubject, finalize } from 'rxjs';
 import { Category } from '../../models/category';
 import { Product, ProductCreate, ProductUpdate } from '../../models/product';
 import { CategoryService } from '../../services/category';
+import { AuthService } from '../../services/auth';
+import { CartService } from '../../services/cart.service';
 import { ProductService } from '../../services/product';
-import { getApiErrorMessage } from '../../utils/api-error';
+import { getApiErrorMessage, getCartApiErrorMessage } from '../../utils/api-error';
 
 @Component({
   selector: 'app-products',
@@ -19,6 +22,9 @@ import { getApiErrorMessage } from '../../utils/api-error';
 export class Products implements OnInit, OnDestroy {
   private readonly productService = inject(ProductService);
   private readonly categoryService = inject(CategoryService);
+  private readonly cartService = inject(CartService);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
   private readonly productsLoadingState = new BehaviorSubject(false);
@@ -46,6 +52,7 @@ export class Products implements OnInit, OnDestroy {
   isSaving = false;
   editingProductId: number | null = null;
   deletingProductId: number | null = null;
+  addingToCartProductId: number | null = null;
   categoryErrorMessage = '';
 
   get isFormVisible(): boolean {
@@ -224,6 +231,33 @@ export class Products implements OnInit, OnDestroy {
         },
         error: (error: unknown) => {
           this.errorMessage = getApiErrorMessage(error, 'product', 'delete');
+        },
+      });
+  }
+
+  addToCart(product: Product): void {
+    if (!this.authService.isAuthenticated()) {
+      void this.router.navigate(['/login'], {
+        queryParams: { returnUrl: '/products' },
+      });
+      return;
+    }
+
+    this.errorMessage = '';
+    this.successMessage = '';
+    this.addingToCartProductId = product.productId;
+    this.cartService
+      .addToCart(product.productId, 1)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => (this.addingToCartProductId = null)),
+      )
+      .subscribe({
+        next: () => {
+          this.successMessage = `${product.name} was added to your cart.`;
+        },
+        error: (error: unknown) => {
+          this.errorMessage = getCartApiErrorMessage(error);
         },
       });
   }
