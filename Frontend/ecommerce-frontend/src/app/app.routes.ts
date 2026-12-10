@@ -8,6 +8,10 @@ import { Register } from './components/register/register';
 import { Profile } from './components/profile/profile';
 import { Admin } from './components/admin/admin';
 import { CartPage } from './components/cart/cart';
+import { Checkout } from './components/checkout/checkout';
+import { OrderConfirmation } from './components/order-confirmation/order-confirmation';
+import { Orders } from './components/orders/orders';
+import { OrderDetails } from './components/order-details/order-details';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
 
@@ -18,6 +22,10 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   { path: 'cart', component: CartPage, canActivate: [authGuard] },
+  { path: 'checkout', component: Checkout, canActivate: [authGuard] },
+  { path: 'order-confirmation', component: OrderConfirmation, canActivate: [authGuard] },
+  { path: 'orders', component: Orders, canActivate: [authGuard] },
+  { path: 'orders/:id', component: OrderDetails, canActivate: [authGuard] },
   { path: 'profile', component: Profile, canActivate: [authGuard] },
   {
     path: 'admin',

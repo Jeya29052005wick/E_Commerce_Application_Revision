@@ -16,6 +16,7 @@
       }
     </a>
     @if (authService.currentUser$ | async; as user) {
+      <a routerLink="/orders">Orders</a>
       <a routerLink="/profile">Profile</a>
       @if (user.role.toLowerCase() === 'admin') {
         <a routerLink="/admin">Admin</a>

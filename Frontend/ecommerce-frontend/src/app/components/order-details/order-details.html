@@ -1,0 +1,30 @@
+<section class="order-details-page">
+  <header class="page-heading"><div><p class="eyebrow">Order details</p><h1>Purchase summary</h1></div><a class="button button-secondary" routerLink="/orders">Back to orders</a></header>
+  @if (isLoading) { <section class="state-card" role="status"><span class="loading-indicator"></span><p>Loading order…</p></section> }
+  @else if (errorMessage) { <p class="feedback error" role="alert">{{ errorMessage }}</p> }
+  @else if (order) {
+    <article class="details-card">
+      <div class="details-header">
+        <div><span>Order number</span><strong>{{ order.orderNumber }}</strong></div>
+        <div><span>Order date</span><strong>{{ order.orderDate | date:'medium' }}</strong></div>
+        <div><span>Order status</span><strong>{{ order.orderStatus }}</strong></div>
+        <div><span>Payment status</span><strong>{{ order.paymentStatus }}</strong></div>
+        <div><span>Payment method</span><strong>{{ order.paymentMethod }}</strong></div>
+      </div>
+      <section class="shipping"><h2>Shipping address</h2><p>{{ order.shippingAddress }}</p></section>
+      <section>
+        <h2>Items</h2>
+        @for (item of order.orderItems; track item.orderItemId) {
+          <div class="detail-item">
+            <div><strong>{{ item.productName }}</strong><small>Purchase-time unit price: {{ item.unitPrice | currency:'INR':'symbol':'1.2-2' }}</small></div>
+            <span>Qty {{ item.quantity }}</span>
+            <strong>{{ item.subtotal | currency:'INR':'symbol':'1.2-2' }}</strong>
+          </div>
+        }
+        <div class="final-total"><span>Final total</span><strong>{{ order.totalAmount | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+      </section>
+    </article>
+  } @else {
+    <section class="state-card"><h2>Order unavailable</h2><p>The requested order could not be found.</p></section>
+  }
+</section>

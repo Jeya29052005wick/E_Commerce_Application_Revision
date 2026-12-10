@@ -1,7 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { Cart, CartItem } from '../../models/cart.model';
 import { CartService } from '../../services/cart.service';
@@ -17,6 +17,7 @@ import { getCartApiErrorMessage } from '../../utils/api-error';
 export class CartPage implements OnInit {
   private readonly cartService = inject(CartService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
 
   cart: Cart | null = null;
   isLoading = false;
@@ -107,7 +108,10 @@ export class CartPage implements OnInit {
   }
 
   proceedToCheckout(): void {
-    this.checkoutMessage = 'Checkout is coming soon. Please check back on Day 10.';
+    if (!this.cart?.items.length || this.busyCartItemId !== null || this.isClearing) {
+      return;
+    }
+    void this.router.navigate(['/checkout']);
   }
 
   private updateQuantity(item: CartItem, quantity: number): void {

@@ -1,0 +1,22 @@
+<section class="orders-page">
+  <header class="page-heading"><div><p class="eyebrow">Purchase history</p><h1>Your orders</h1></div><a class="button button-secondary" routerLink="/products">Shop more</a></header>
+  @if (errorMessage) { <p class="feedback error" role="alert">{{ errorMessage }} <button type="button" (click)="loadOrders()">Try again</button></p> }
+  @if (isLoading) {
+    <section class="state-card" role="status"><span class="loading-indicator"></span><p>Loading your orders…</p></section>
+  } @else if (!orders.length) {
+    <section class="state-card"><h2>No orders yet</h2><p>Your completed purchases will appear here.</p><a class="button button-primary" routerLink="/products">Start shopping</a></section>
+  } @else {
+    <div class="orders-list">
+      @for (order of orders; track order.orderId) {
+        <article class="order-card">
+          <div><span>Order</span><strong>{{ order.orderNumber }}</strong></div>
+          <div><span>Date</span><strong>{{ order.orderDate | date:'mediumDate' }}</strong></div>
+          <div><span>Total</span><strong>{{ order.totalAmount | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+          <div><span>Order status</span><strong>{{ order.orderStatus }}</strong></div>
+          <div><span>Payment</span><strong>{{ order.paymentStatus }}</strong></div>
+          <a class="button button-secondary" [routerLink]="['/orders', order.orderId]">View details</a>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,32 @@
+<section class="confirmation-page">
+  @if (order && response) {
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <p class="eyebrow">Order confirmed</p>
+    <h1>Thank you for your purchase</h1>
+    <p class="payment-message">{{ response.payment.message }}</p>
+
+    <div class="confirmation-card">
+      <div class="order-facts">
+        <div><span>Order number</span><strong>{{ order.orderNumber }}</strong></div>
+        <div><span>Order date</span><strong>{{ order.orderDate | date:'medium' }}</strong></div>
+        <div><span>Total amount</span><strong>{{ order.totalAmount | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+        <div><span>Payment method</span><strong>{{ response.payment.paymentMethod }}</strong></div>
+        <div><span>Payment status</span><strong>{{ response.payment.paymentStatus }}</strong></div>
+        <div><span>Order status</span><strong>{{ order.orderStatus }}</strong></div>
+      </div>
+      <h2>Purchased items</h2>
+      @for (item of order.orderItems; track item.orderItemId) {
+        <div class="confirmation-item">
+          <div><strong>{{ item.productName }}</strong><small>{{ item.quantity }} × {{ item.unitPrice | currency:'INR':'symbol':'1.2-2' }}</small></div>
+          <strong>{{ item.subtotal | currency:'INR':'symbol':'1.2-2' }}</strong>
+        </div>
+      }
+      <div class="actions">
+        <button class="button button-primary" type="button" (click)="viewDetails()">View order details</button>
+        <a class="button button-secondary" routerLink="/products">Continue shopping</a>
+      </div>
+    </div>
+  } @else {
+    <div class="confirmation-card missing"><h1>Order details unavailable</h1><p>The confirmation data is missing or invalid.</p><a class="button button-primary" routerLink="/orders">View order history</a></div>
+  }
+</section>

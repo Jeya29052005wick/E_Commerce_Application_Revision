@@ -1,0 +1,62 @@
+<section class="checkout-page">
+  <header class="page-heading">
+    <div><p class="eyebrow">Secure checkout</p><h1>Checkout</h1></div>
+  </header>
+
+  @if (errorMessage) { <p class="feedback error" role="alert">{{ errorMessage }}</p> }
+
+  @if (isLoadingCart) {
+    <section class="state-card" role="status"><span class="loading-indicator"></span><p>Loading your cart…</p></section>
+  } @else if (!cart?.items?.length) {
+    <section class="state-card">
+      <h2>Your cart is empty</h2>
+      <p>Add products before placing an order.</p>
+      <a class="button button-primary" routerLink="/products">Continue shopping</a>
+    </section>
+  } @else if (cart) {
+    <div class="checkout-layout">
+      <form class="checkout-card" [formGroup]="checkoutForm" (ngSubmit)="submit()" novalidate>
+        <section>
+          <h2>Shipping address</h2>
+          <label for="shippingAddress">Complete shipping address</label>
+          <textarea id="shippingAddress" formControlName="shippingAddress" rows="4"
+            placeholder="House number, street, area, city, postal code"></textarea>
+          @if (checkoutForm.controls.shippingAddress.touched && checkoutForm.controls.shippingAddress.invalid) {
+            <p class="field-error">
+              @if (checkoutForm.controls.shippingAddress.errors?.['required']) { Shipping address is required. }
+              @else if (checkoutForm.controls.shippingAddress.errors?.['minlength']) { Enter at least 5 characters. }
+              @else if (checkoutForm.controls.shippingAddress.errors?.['maxlength']) { Shipping address cannot exceed 500 characters. }
+            </p>
+          }
+        </section>
+
+        <section>
+          <h2>Payment method</h2>
+          <p class="simulation-note">Payments are simulated. No real payment or credentials are processed.</p>
+          <div class="payment-options">
+            <label><input type="radio" formControlName="paymentMethod" value="CashOnDelivery"><span><strong>Cash on Delivery</strong><small>Pay when your order arrives.</small></span></label>
+            <label><input type="radio" formControlName="paymentMethod" value="UpiSimulation"><span><strong>UPI Simulation</strong><small>Simulated UPI payment; no PIN required.</small></span></label>
+            <label><input type="radio" formControlName="paymentMethod" value="CardSimulation"><span><strong>Card Simulation</strong><small>Simulated card payment; card details are not collected.</small></span></label>
+          </div>
+        </section>
+
+        <button class="button button-primary submit-button" type="submit"
+          [disabled]="checkoutForm.invalid || isSubmitting">
+          {{ isSubmitting ? 'Processing payment…' : 'Place order' }}
+        </button>
+      </form>
+
+      <aside class="summary-card">
+        <h2>Order summary</h2>
+        @for (item of cart.items; track item.cartItemId) {
+          <div class="summary-item">
+            <div><strong>{{ item.productName }}</strong><small>{{ item.quantity }} × {{ item.unitPrice | currency:'INR':'symbol':'1.2-2' }}</small></div>
+            <strong>{{ item.subtotal | currency:'INR':'symbol':'1.2-2' }}</strong>
+          </div>
+        }
+        <div class="summary-total"><span>Total</span><strong>{{ cart.totalAmount | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+        <p class="backend-note">The final amount is calculated securely by the backend.</p>
+      </aside>
+    </div>
+  }
+</section>
